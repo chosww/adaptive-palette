@@ -26,6 +26,7 @@ import { SentenceCompletionsPalette } from "./SentenceCompletionsPalette";
 import { DialogPromptEntries } from "./DialogPromptEntries";
 import { ActionSearchGloss } from "./ActionSearchGloss";
 import { ActionSvgEntryField } from "./ActionSvgEntryField";
+import { ExportInputArea } from "./ExportInputArea";
 
 const paletteFileMap = await loadPaletteFromJsonFile("/palettes/palette_file_map.json");
 const firstLayer = await loadPaletteFromJsonFile("/palettes/palettes.json");
@@ -59,6 +60,7 @@ render(html`<${SentenceCompletionsPalette} />`, document.getElementById("llmSugg
 // Forms for entering SVG strings and searching the AV
 render(html`<${ActionSvgEntryField} />`, document.getElementById("svgBuilderStringEntry"));
 render(html`<${ActionSearchGloss} />`, document.getElementById("searchGloss"));
+render(html`<${ExportInputArea} />`, document.getElementById("exportInputArea"));
 
 // Window keydown listener for a global "go back" keystroke
 window.addEventListener("keydown", (event) => {
